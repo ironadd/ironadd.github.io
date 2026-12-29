@@ -20,6 +20,10 @@
 | 梵净山 | [过天桥看双殿，循山脊寻找蘑菇石。](https://ironadd.github.io/fanjingshan-3d/) | [fanjingshan-3d](https://github.com/ironadd/fanjingshan-3d) |
 | 武当山 | [自紫霄宫经南岩宫，踏古神道登金顶。](https://ironadd.github.io/wudangshan-3d/) | [wudangshan-3d](https://github.com/ironadd/wudangshan-3d) |
 | 北岳恒山 | [从金龙峡进悬空寺，走过南北楼间的长线桥。](https://ironadd.github.io/beiyue-hengshan-3d/) | [beiyue-hengshan-3d](https://github.com/ironadd/beiyue-hengshan-3d) |
+| 天门山 | [乘索道看天门洞，再登九百九十九级台阶。](https://ironadd.github.io/tianmenshan-3d/) | [tianmenshan-3d](https://github.com/ironadd/tianmenshan-3d) |
+| 武夷山 | [从星村乘筏顺流至武夷宫，登天游峰看河湾。](https://ironadd.github.io/wuyishan-3d/) | [wuyishan-3d](https://github.com/ironadd/wuyishan-3d) |
+| 嵩山 | [从三皇寨过连天吊桥，沿书册崖走到少林寺。](https://ironadd.github.io/songshan-3d/) | [songshan-3d](https://github.com/ironadd/songshan-3d) |
+| 玉龙雪山 | [走过雪坡横桥，沿木梯登上 4680 观景台。](https://ironadd.github.io/yulongxueshan-3d/) | [yulongxueshan-3d](https://github.com/ironadd/yulongxueshan-3d) |
 
 ## 本地预览
 
