@@ -1,0 +1,33 @@
+# 山河入境
+
+[打开 ironadd 的三维作品集](https://ironadd.github.io/)
+
+在浏览器里游览中国山岳与古建。作品集按山岳、古建分类，可以从场景封面进入游览，也可直接跳到徒步起点和建筑机位。下载面板列出各个项目公开发布的 Blender 与 glTF 资源。
+
+## 项目
+
+| 景点 | 在线游览 | 源码与说明 |
+| --- | --- | --- |
+| 泰山 | [从十八盘登上南天门，沿天街走向玉皇顶。](https://ironadd.github.io/taishan-3d/) | [taishan-3d](https://github.com/ironadd/taishan-3d) |
+| 峨眉山 | [从接引殿登金顶，绕普贤像走到摄身崖。](https://ironadd.github.io/emeishan-3d/) | [emeishan-3d](https://github.com/ironadd/emeishan-3d) |
+| 长白山 | [俯瞰天池，穿过岳桦林去看绿渊潭。](https://ironadd.github.io/changbaishan-3d/) | [changbaishan-3d](https://github.com/ironadd/changbaishan-3d) |
+| 故宫 | [沿中轴线过午门，看三大殿和御花园。](https://ironadd.github.io/gugong-3d/) | [gugong-3d](https://github.com/ironadd/gugong-3d) |
+| 黄山 | [沿崖顶栈道，经好汉坡登上玉屏楼。](https://ironadd.github.io/huangshan-3d/) | [huangshan-3d](https://github.com/ironadd/huangshan-3d) |
+| 平遥古城 | [从迎薰门进城，沿南大街走到市楼。](https://ironadd.github.io/pingyao-3d/) | [pingyao-3d](https://github.com/ironadd/pingyao-3d) |
+| 华山 | [经镇岳宫登青龙背，循铁索攀上西峰。](https://ironadd.github.io/huashan-3d/) | [huashan-3d](https://github.com/ironadd/huashan-3d) |
+| 福建土楼 | [从四层环廊俯看祖堂、石井和院落。](https://ironadd.github.io/fujian-tulou-3d/) | [fujian-tulou-3d](https://github.com/ironadd/fujian-tulou-3d) |
+
+## 本地预览
+
+网页是纯静态文件。克隆仓库，在根目录运行 `python -m http.server 8000 --bind 127.0.0.1` 后访问 `http://localhost:8000`。部署从 main 分支根目录发布，无需构建。增加作品时，在 `index.html` 的作品列表中加入对应的 article 和缩略图，更新初始计数与资源文件清单。
+
+## 来源与许可
+
+- 本站原创代码采用 [MIT 许可](LICENSE)。项目使用 AI 辅助建模，场景与现实有差异，不宜用作实地导航或测绘依据。
+- 顶部山景为 ImageGen 生成的题图。作品缩略图来自各自的 WebGL 场景或 Blender 工程，使用时请查阅对应项目说明。福建土楼展示的是原创的禾安楼。
+- 标题使用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng)，中文衬线使用 Noto Serif SC。随站点提供字形子集和 [Ma Shan Zheng](assets/OFL.txt)、[Noto Serif SC](assets/serif-OFL.txt) 的 OFL 许可。
+- 峨眉山、长白山、黄山、华山的地形使用 Copernicus DEM GLO-30，详见[数据来源、署名与免责声明](assets/DATA.txt)。黄山地标参考了 Mapcarta，地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。
+
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.

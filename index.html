@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>山河入境 · ironadd 的三维作品集</title>
+    <meta
+      name="description"
+      content="在线漫游泰山、峨眉山、长白山、华山、黄山、故宫、平遥古城和福建土楼。浏览 ironadd 的 Three.js 开源项目与 Blender 三维模型。"
+    />
+    <meta name="theme-color" content="#0b1216" />
+    <meta property="og:title" content="山河入境 · ironadd" />
+    <meta property="og:description" content="在浏览器中漫游中国山岳与古建，探索八个开源三维场景。" />
+    <meta property="og:image" content="https://ironadd.github.io/assets/summit.webp" />
+    <meta property="og:url" content="https://ironadd.github.io/" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://ironadd.github.io/" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/landscape.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body id="top">
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <g id="sym-logo">
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="33.5" cy="8.5" r="4.3" fill="#EFC581" stroke="none" />
+            <path
+              d="M1.5 29 13 15l3.9 4.6L27 5l18.8 24H37L27 15 16.5 29H9l4.3-5.5M21 29h9.8l-4-6.5-2.5 3.4"
+              stroke-width="2.2"
+            />
+          </g>
+        </g>
+        <g id="sym-arrow"><path d="M5 12h14m-6-6 6 6-6 6" /></g>
+        <g id="sym-down"><path d="M12 3v18M5 14l7 7 7-7" /></g>
+        <g id="sym-out"><path d="M5 19 19 5M6 5h13v13" /></g>
+        <g id="sym-code"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-3-15-4 18" /></g>
+        <g id="sym-pin">
+          <path d="M19.8 10.1c0 5.5-7.8 12-7.8 12S4.2 15.6 4.2 10.1a7.8 7.8 0 1 1 15.6 0Z" />
+          <circle cx="12" cy="10" r="2.6" />
+        </g>
+        <g id="sym-cube"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" /></g>
+        <g id="sym-git">
+          <path
+            stroke="none"
+            fill="currentColor"
+            d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.78-.25.78-.56v-2.23c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.27-1.7-1.27-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.26 3.34.97.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.08-.12-.3-.51-1.47.12-3.05 0 0 .97-.31 3.16 1.18A11 11 0 0 1 12 6.24c.99 0 1.96.13 2.88.38 2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.05.74.8 1.19 1.82 1.19 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.25c0 .32.2.68.79.56A11.5 11.5 0 0 0 12 .8Z"
+          />
+        </g>
+        <g id="sym-download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></g>
+        <g id="sym-compass">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="m16.8 7.2-3.2 6.4-6.4 3.2 3.2-6.4Z" />
+          <path d="m10.4 10.4 3.2 3.2 3.2-6.4Z" fill="currentColor" stroke="none" />
+        </g>
+        <g id="sym-grid">
+          <rect x="3" y="3" width="7" height="7" rx="1.1" />
+          <rect x="14" y="3" width="7" height="7" rx="1.1" />
+          <rect x="3" y="14" width="7" height="7" rx="1.1" />
+          <rect x="14" y="14" width="7" height="7" rx="1.1" />
+        </g>
+        <g id="sym-mountain"><path d="m1 19 6-11 3 5.4L14.7 4l8.3 15H1Zm6 0 3-5.6M12.5 9l2.3 2 2.3-2.2" /></g>
+        <g id="sym-heritage">
+          <path
+            d="M12 2v2M2 6c3 1 7 0 10-2 3 2 7 3 10 2l-2.5 3h-15L2 6ZM5 12l2-3m10 0 2 3M1 12q11 2 22 0l-2 3H3L1 12Zm4 3v6m14-6v6m-9-6v6m4-6v6M2 21h20"
+          />
+        </g>
+        <g id="sym-close"><path d="m5 5 14 14M5 19 19 5" /></g>
+        <g id="sym-menu"><path d="M2 7h20M2 16h20" /></g>
+        <g id="sym-up"><path d="M12 21V3M5 10l7-7 7 7" /></g>
+        <g id="sym-book"><path d="M4 18V4a2 2 0 0 1 2-2h14v19H6a2 2 0 1 1 0-4h14M8 7h8M8 11h4" /></g>
+      </defs>
+    </svg>
+    <a class="skip" href="#works">跳到作品集</a>
+    <header>
+      <div class="wrap mast">
+        <a href="#top" class="wordmark" aria-label="ironadd 主页"
+          ><svg aria-hidden="true" class="ico i-logo" viewBox="0 0 48 34"><use href="#sym-logo"></use></svg
+          >ironadd</a
+        >
+        <nav aria-label="主导航" id="nav">
+          <a href="#works">作品集</a>
+          <button data-open="downloads">模型下载</button>
+          <a href="#about">关于我</a>
+        </nav>
+        <a class="github" href="https://github.com/ironadd" aria-label="ironadd 的 GitHub"
+          ><svg aria-hidden="true" class="ico i-git" viewBox="0 0 24 24"><use href="#sym-git"></use></svg
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24"><use href="#sym-out"></use></svg
+        ></a>
+        <button class="hamburger" aria-label="展开导航" aria-expanded="false" aria-controls="nav">
+          <svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24"><use href="#sym-menu"></use></svg
+          ><svg aria-hidden="true" class="ico i-close" viewBox="0 0 24 24"><use href="#sym-close"></use></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <img
+          class="backdrop"
+          src="assets/summit.webp"
+          alt=""
+          fetchpriority="high"
+          width="2000"
+          height="786"
+        />
+        <div class="wrap intro">
+          <p class="eyebrow" lang="en">China in 3D</p>
+          <h1 id="title">山河入境<span class="seal" aria-hidden="true">三维</span></h1>
+          <p class="tagline">用 Three.js 与 Blender，重现中国山岳与古建。</p>
+          <div class="ctas">
+            <a class="primary" href="#works"
+              >探索作品
+              <svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24"><use href="#sym-down"></use></svg
+            ></a>
+            <button id="random">
+              <svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                <use href="#sym-compass"></use></svg
+              >随机漫游
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap works" aria-labelledby="work-title" id="works">
+        <div class="toolbar">
+          <h2 id="work-title">作品集 <span id="count" aria-live="polite">08</span></h2>
+          <div class="filters" role="group" aria-label="按类别筛选">
+            <button aria-pressed="true" data-filter="all">
+              <svg aria-hidden="true" class="ico i-grid" viewBox="0 0 24 24"><use href="#sym-grid"></use></svg
+              >全部
+            </button>
+            <button aria-pressed="false" data-filter="mountain">
+              <svg aria-hidden="true" class="ico i-mountain" viewBox="0 0 24 24">
+                <use href="#sym-mountain"></use></svg
+              >山岳
+            </button>
+            <button aria-pressed="false" data-filter="heritage">
+              <svg aria-hidden="true" class="ico i-heritage" viewBox="0 0 24 24">
+                <use href="#sym-heritage"></use></svg
+              >古建
+            </button>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="project" data-kind="mountain">
+            <a class="scene" aria-label="在线游览泰山" href="https://ironadd.github.io/taishan-3d/">
+              <img src="assets/taishan.webp" alt="南天门与岱顶山脊的夕照" width="980" height="610" />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>泰山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >山东 · 泰安</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/taishan-3d" aria-label="查看泰山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/taishan-3d/"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >登泰山</a
+              >
+            </div>
+          </article>
+          <article class="project" data-kind="mountain">
+            <a class="scene" aria-label="在线游览峨眉山" href="https://ironadd.github.io/emeishan-3d/">
+              <img src="assets/emeishan.webp" alt="云海之上的十方普贤像与金殿" width="980" height="610" />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>峨眉山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >四川 · 乐山</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/emeishan-3d" aria-label="查看峨眉山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/emeishan-3d/#jieyin/walk/1/0" aria-label="峨眉山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="emeishan" aria-label="下载峨眉山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain">
+            <a class="scene" aria-label="在线游览长白山" href="https://ironadd.github.io/changbaishan-3d/">
+              <img src="assets/changbaishan.webp" alt="俯瞰火山口中的天池" width="980" height="610" />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>长白山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >吉林 · 长白山</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/changbaishan-3d" aria-label="查看长白山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a
+                href="https://ironadd.github.io/changbaishan-3d/#birches/walk/3/0"
+                aria-label="长白山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="changbaishan" aria-label="下载长白山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="heritage">
+            <a class="scene" aria-label="在线游览故宫" href="https://ironadd.github.io/gugong-3d/">
+              <img src="assets/gugong.webp" alt="晚霞中的太和殿与三层台基" width="980" height="610" />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>故宫</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >北京 · 东城</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/gugong-3d" aria-label="查看故宫源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/gugong-3d/#taihedian" aria-label="故宫太和殿"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >太和殿</a
+              >
+            </div>
+          </article>
+          <article class="project" data-kind="mountain">
+            <a class="scene" aria-label="在线游览黄山" href="https://ironadd.github.io/huangshan-3d/">
+              <img
+                src="assets/huangshan.webp"
+                alt="青狮石前的迎客松"
+                loading="lazy"
+                width="980"
+                height="610"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>黄山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >安徽 · 黄山</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/huangshan-3d" aria-label="查看黄山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/huangshan-3d/#cable/walk/1/0" aria-label="黄山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="huangshan" aria-label="下载黄山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="heritage">
+            <a class="scene" aria-label="在线游览平遥古城" href="https://ironadd.github.io/pingyao-3d/">
+              <img
+                src="assets/pingyao.webp"
+                alt="南大街两侧檐下的灯笼"
+                loading="lazy"
+                width="980"
+                height="610"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>平遥古城</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >山西 · 晋中</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/pingyao-3d" aria-label="查看平遥古城源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/pingyao-3d/#nandajie" aria-label="平遥古城南大街"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >南大街</a
+              >
+            </div>
+          </article>
+          <article class="project" data-kind="mountain">
+            <a class="scene" aria-label="在线游览华山" href="https://ironadd.github.io/huashan-3d/">
+              <img
+                src="assets/huashan.webp"
+                alt="云海中的西峰绝壁与山脊"
+                loading="lazy"
+                width="980"
+                height="610"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>华山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >陕西 · 华阴</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/huashan-3d" aria-label="查看华山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/huashan-3d/#station/walk/1/0" aria-label="华山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="huashan" aria-label="下载华山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="heritage">
+            <a class="scene" aria-label="在线游览福建土楼" href="https://ironadd.github.io/fujian-tulou-3d/">
+              <img
+                src="assets/tulou.webp"
+                alt="傍晚灯光下的禾安楼庭院"
+                loading="lazy"
+                width="980"
+                height="610"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>福建土楼</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >福建 · 禾安楼</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/fujian-tulou-3d" aria-label="查看福建土楼源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/fujian-tulou-3d/"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >看模型</a
+              >
+              <button data-open="downloads" data-id="tulou" aria-label="下载福建土楼模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="about" class="wrap about" aria-labelledby="me">
+        <div>
+          <h2 id="me">关于我</h2>
+          <a class="account" href="https://github.com/ironadd"
+            ><svg aria-hidden="true" class="ico i-git" viewBox="0 0 24 24"><use href="#sym-git"></use></svg>
+            @ironadd
+            <svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24"><use href="#sym-out"></use></svg
+          ></a>
+        </div>
+        <div class="note">
+          <p>
+            我是 ironadd。我用 Three.js 和 Blender
+            搭建可以走进去的中国山岳和古建。你可以沿十八盘登泰山，也可以从午门一路看到御花园。
+          </p>
+          <p>
+            这些场景借助 AI 编程和建模，地形与建筑经过艺术化调整。原创代码与模型按 MIT
+            协议开放，地形数据等第三方内容沿用各自许可。
+          </p>
+          <div class="note-actions">
+            <button data-open="downloads">
+              <svg aria-hidden="true" class="ico i-cube" viewBox="0 0 24 24"><use href="#sym-cube"></use></svg
+              >下载模型
+            </button>
+            <a href="https://github.com/ironadd/emeishan-3d/releases/download/v1.2.0/mountain-atlas.html"
+              ><svg aria-hidden="true" class="ico i-book" viewBox="0 0 24 24">
+                <use href="#sym-book"></use></svg
+              >下载四山图册</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 ironadd</span><button data-open="credits">作品与署名</button
+      ><a href="https://github.com/ironadd/ironadd.github.io"
+        >本站源码
+        <svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24"><use href="#sym-out"></use></svg></a
+      ><a class="top" href="#top" aria-label="回到顶部"
+        ><svg aria-hidden="true" class="ico i-up" viewBox="0 0 24 24"><use href="#sym-up"></use></svg
+      ></a>
+    </footer>
+    <dialog id="downloads" aria-labelledby="download-title">
+      <div class="dialog-top">
+        <h2 id="download-title">模型下载</h2>
+        <button class="close" aria-label="关闭">
+          <svg aria-hidden="true" class="ico i-close" viewBox="0 0 24 24"><use href="#sym-close"></use></svg>
+        </button>
+      </div>
+      <p>ZIP 包含 Blender 工程、模型与许可说明。</p>
+      <div class="files">
+        <a
+          class="file"
+          data-asset="emeishan"
+          href="https://github.com/ironadd/emeishan-3d/releases/download/v1.2.0/emeishan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/emeishan.webp" alt="" loading="lazy" />
+          <div>峨眉山<small>Blender · GLB</small></div>
+          <span>129.1 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="changbaishan"
+          href="https://github.com/ironadd/changbaishan-3d/releases/download/v1.2.0/changbaishan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/changbaishan.webp" alt="" loading="lazy" />
+          <div>长白山<small>Blender · GLB</small></div>
+          <span>158.5 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="huangshan"
+          href="https://github.com/ironadd/huangshan-3d/releases/download/v1.1.0/huangshan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/huangshan.webp" alt="" loading="lazy" />
+          <div>黄山<small>Blender · GLB</small></div>
+          <span>93.2 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="huashan"
+          href="https://github.com/ironadd/huashan-3d/releases/download/v1.1.0/huashan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/huashan.webp" alt="" loading="lazy" />
+          <div>华山<small>Blender · GLB</small></div>
+          <span>169.3 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="tulou"
+          href="https://github.com/ironadd/fujian-tulou-3d/releases/download/v1.0.0/Hean_Lou_1.0_MIT.zip"
+        >
+          <img width="74" height="52" src="assets/tulou.webp" alt="" loading="lazy" />
+          <div>福建土楼<small>Blender · GLB · FBX</small></div>
+          <span>422.6 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+      </div>
+      <p>泰山、故宫和平遥古城提供网页场景与源码。其余作品可下载模型包，使用时请保留随附署名。</p>
+    </dialog>
+    <dialog id="credits" aria-labelledby="credits-title">
+      <div class="dialog-top">
+        <h2 id="credits-title">作品与署名</h2>
+        <button class="close" aria-label="关闭">
+          <svg aria-hidden="true" class="ico i-close" viewBox="0 0 24 24"><use href="#sym-close"></use></svg>
+        </button>
+      </div>
+      <p>
+        题图由 ImageGen 生成，用于表现山水意境。八张作品图均取自各项目的 WebGL 场景或 Blender
+        渲染。福建土楼「禾安楼」为原创设计，所有场景仅供观赏与创作。
+      </p>
+      <p>
+        部分山体采用 Copernicus DEM GLO-30 数据。<a href="assets/DATA.txt">查看高程数据署名与免责声明</a
+        >。黄山地标方位还参考了 Mapcarta，地图数据 ©
+        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>。
+      </p>
+      <p>
+        标题字体 <a href="assets/OFL.txt">Ma Shan Zheng</a>，中文衬线字体
+        <a href="assets/serif-OFL.txt">Noto Serif SC</a>。本站代码采用
+        <a href="https://github.com/ironadd/ironadd.github.io/blob/main/LICENSE">MIT 许可</a>。
+      </p>
+    </dialog>
+  </body>
+</html>
