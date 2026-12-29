@@ -34,9 +34,10 @@ const entries = projects.map((card) => [
       card.querySelector('a.scene').pathname,
   ),
 ]);
+const words = (input) => input.value.trim().split(/\s+/u).map(tokens);
 function refresh() {
   const kind = filters.find((b) => b.getAttribute('aria-pressed') === 'true').dataset.filter;
-  const terms = query.value.trim().split(/\s+/u).map(tokens);
+  const terms = words(query);
   let count = 0;
   for (const [card, keywords] of entries) {
     card.hidden =
@@ -65,6 +66,33 @@ select('#random').addEventListener('click', () => {
   location.assign(pick.querySelector('a.scene').href);
 });
 
+const downloads = select('#downloads');
+const fileQuery = select('#file-query');
+const projectIndex = new Map(
+  entries.map(([card, keywords]) => [card.querySelector('[data-id]')?.dataset.id, keywords]),
+);
+const files = all('[data-asset]').map((file) => [
+  file,
+  projectIndex.get(file.dataset.asset) || tokens(file.textContent),
+]);
+function filterFiles() {
+  const terms = words(fileQuery);
+  let count = 0;
+  for (const [file, keywords] of files) {
+    file.hidden = terms.some((term) => !keywords.includes(term));
+    if (!file.hidden) count++;
+  }
+  select('#file-count').textContent = count + ' 项';
+  select('#file-empty').hidden = count > 0;
+  downloads.scrollTop = 0;
+}
+fileQuery.addEventListener('input', filterFiles);
+select('#file-reset').addEventListener('click', () => {
+  fileQuery.value = '';
+  filterFiles();
+  fileQuery.focus();
+});
+
 for (const button of all('[data-open]')) {
   button.addEventListener('click', () => {
     const dialog = document.getElementById(button.dataset.open);
@@ -73,8 +101,11 @@ for (const button of all('[data-open]')) {
       setMenu(false);
       menu.focus();
     }
-    for (const file of all('[data-asset]'))
-      file.classList.toggle('focus', file.dataset.asset === item);
+    if (dialog === downloads) {
+      fileQuery.value = '';
+      filterFiles();
+      for (const [file] of files) file.classList.toggle('focus', file.dataset.asset === item);
+    }
     dialog.showModal();
     dialog.scrollTop = 0;
     dialog.querySelector('.focus')?.focus();

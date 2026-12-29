@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#0b1216" />
     <meta property="og:title" content="山河入境 · ironadd" />
-    <meta property="og:description" content="在浏览器中漫游中国山岳与古建，探索24个开源三维场景。" />
+    <meta property="og:description" content="在浏览器中漫游中国山岳与古建，探索26个开源三维场景。" />
     <meta property="og:image" content="https://ironadd.github.io/assets/summit.webp" />
     <meta property="og:url" content="https://ironadd.github.io/" />
     <meta property="og:type" content="website" />
@@ -124,7 +124,7 @@
       </section>
       <section class="wrap works" aria-labelledby="work-title" id="works">
         <div class="toolbar">
-          <h2 id="work-title">作品集 <span id="count" aria-live="polite">24</span></h2>
+          <h2 id="work-title">作品集 <span id="count" aria-live="polite">26</span></h2>
           <label class="find-project"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.5 15.5 5.5 5.5"/></svg><input id="query" type="search" autocomplete="off" aria-label="搜索景点或地区" placeholder="搜索景点或地区"></label>
           <div class="filters" role="group" aria-label="按类别筛选">
             <button aria-pressed="true" data-filter="all">
@@ -1068,6 +1068,86 @@
               </button>
             </div>
           </article>
+          <article class="project" data-kind="mountain" data-keywords="乘竹筏看仙水岩崖墓，上岸踏入象鼻山栈道。">
+            <a class="scene" aria-label="在线游览龙虎山" href="https://ironadd.github.io/longhushan-3d/">
+              <img
+                src="assets/longhushan.webp"
+                alt="从泸溪河望仙水岩崖墓"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>龙虎山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >江西 · 鹰潭</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/longhushan-3d" aria-label="查看龙虎山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/longhushan-3d/#raft/walk/3/0" aria-label="龙虎山乘筏路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >乘筏</a
+              >
+              <button data-open="downloads" data-id="longhushan" aria-label="下载龙虎山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="看冷嘎措里的主峰倒影，穿过古贡嘎寺，再到海螺沟看冰瀑。">
+            <a class="scene" aria-label="在线游览贡嘎山" href="https://ironadd.github.io/gonggashan-3d/">
+              <img
+                src="assets/gonggashan.webp"
+                alt="从子梅垭口眺望木雅贡嘎"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>贡嘎山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >四川 · 甘孜</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/gonggashan-3d" aria-label="查看贡嘎山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/gonggashan-3d/#zimei/walk/1/0" aria-label="贡嘎山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="gonggashan" aria-label="下载贡嘎山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
         </div>
       </section>
       <section id="about" class="wrap about" aria-labelledby="me">
@@ -1117,8 +1197,16 @@
         <button class="close" aria-label="关闭">
           <svg aria-hidden="true" class="ico i-close" viewBox="0 0 24 24"><use href="#sym-close"></use></svg>
         </button>
+        <label class="find-project">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.8"/><path d="m15.5 15.5 5.5 5.5"/>
+          </svg>
+          <input id="file-query" type="search" autocomplete="off" aria-label="搜索模型" placeholder="搜索景点、地区或游线">
+          <span id="file-count" aria-live="polite"></span>
+        </label>
       </div>
       <p>ZIP 包含 Blender 工程、模型与许可说明。</p>
+      <p id="file-empty" hidden>没有匹配的模型。<button type="button" id="file-reset">显示全部</button></p>
       <div class="files">
         <a
           class="file"
@@ -1348,6 +1436,28 @@
           <img width="74" height="52" src="assets/siguniangshan.webp" alt="" loading="lazy" />
           <div>四姑娘山<small>Blender · GLB</small></div>
           <span>394.4 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="longhushan"
+          href="https://github.com/ironadd/longhushan-3d/releases/download/v1.0.0/longhushan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/longhushan.webp" alt="" loading="lazy" />
+          <div>龙虎山<small>Blender · GLB</small></div>
+          <span>485.4 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="gonggashan"
+          href="https://github.com/ironadd/gonggashan-3d/releases/download/v1.0.0/gonggashan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/gonggashan.webp" alt="" loading="lazy" />
+          <div>贡嘎山<small>Blender · GLB</small></div>
+          <span>377.8 MB</span
           ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
             <use href="#sym-download"></use></svg
         ></a>

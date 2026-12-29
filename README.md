@@ -2,7 +2,7 @@
 
 [打开 ironadd 的三维作品集](https://ironadd.github.io/)
 
-在浏览器里游览中国山岳与古建。作品集按山岳、古建分类，可以从场景封面进入游览，也可直接跳到徒步起点和建筑机位。下载面板列出各个项目公开发布的 Blender 与 glTF 资源。
+在浏览器里游览中国山岳与古建。作品集按山岳、古建分类，可以从场景封面进入游览，也可直接跳到徒步起点和建筑机位。打开「模型下载」，按景点、地区或游线搜索 Blender 工程与 GLB 模型。
 
 ## 项目
 
@@ -32,6 +32,8 @@
 | 雁荡山 | [从灵峰观音洞到灵岩寺，越马鞍岭看大龙湫。](https://ironadd.github.io/yandangshan-3d/) | [yandangshan-3d](https://github.com/ironadd/yandangshan-3d) |
 | 九华山 | [由九华街过闵园、古拜经台和天台寺，登十王峰。](https://ironadd.github.io/jiuhuashan-3d/) | [jiuhuashan-3d](https://github.com/ironadd/jiuhuashan-3d) |
 | 四姑娘山 | [在猫鼻梁看四峰，沿双桥沟红杉林木道走向山谷。](https://ironadd.github.io/siguniangshan-3d/) | [siguniangshan-3d](https://github.com/ironadd/siguniangshan-3d) |
+| 龙虎山 | [乘竹筏看仙水岩崖墓，上岸踏入象鼻山栈道。](https://ironadd.github.io/longhushan-3d/) | [longhushan-3d](https://github.com/ironadd/longhushan-3d) |
+| 贡嘎山 | [看冷嘎措里的主峰倒影，穿过古贡嘎寺，再到海螺沟看冰瀑。](https://ironadd.github.io/gonggashan-3d/) | [gonggashan-3d](https://github.com/ironadd/gonggashan-3d) |
 
 ## 本地预览
 

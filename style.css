@@ -942,7 +942,8 @@ dialog p a {
   padding: 32px 0;
   color: var(--grey);
 }
-#reset {
+#reset,
+#file-reset {
   color: var(--gold);
   text-decoration: underline;
 }
@@ -973,4 +974,26 @@ dialog {
   z-index: 2;
   background: #141e23;
   padding: 22px 0 12px;
+}
+#downloads {
+  scroll-padding-top: 134px;
+}
+#downloads .dialog-top {
+  flex-wrap: wrap;
+  row-gap: 14px;
+}
+#downloads .find-project {
+  width: 100%;
+  margin: 0;
+}
+#file-query {
+  flex: 1;
+  width: 0;
+}
+#file-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#downloads .dialog-top + p {
+  margin-top: 0;
 }
