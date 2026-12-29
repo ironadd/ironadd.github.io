@@ -16,6 +16,10 @@
 | 平遥古城 | [从迎薰门进城，沿南大街走到市楼。](https://ironadd.github.io/pingyao-3d/) | [pingyao-3d](https://github.com/ironadd/pingyao-3d) |
 | 华山 | [经镇岳宫登青龙背，循铁索攀上西峰。](https://ironadd.github.io/huashan-3d/) | [huashan-3d](https://github.com/ironadd/huashan-3d) |
 | 福建土楼 | [从四层环廊俯看祖堂、石井和院落。](https://ironadd.github.io/fujian-tulou-3d/) | [fujian-tulou-3d](https://github.com/ironadd/fujian-tulou-3d) |
+| 张家界 | [循金鞭溪走入峡谷，乘百龙天梯登袁家界。](https://ironadd.github.io/zhangjiajie-3d/) | [zhangjiajie-3d](https://github.com/ironadd/zhangjiajie-3d) |
+| 梵净山 | [过天桥看双殿，循山脊寻找蘑菇石。](https://ironadd.github.io/fanjingshan-3d/) | [fanjingshan-3d](https://github.com/ironadd/fanjingshan-3d) |
+| 武当山 | [自紫霄宫经南岩宫，踏古神道登金顶。](https://ironadd.github.io/wudangshan-3d/) | [wudangshan-3d](https://github.com/ironadd/wudangshan-3d) |
+| 北岳恒山 | [从金龙峡进悬空寺，走过南北楼间的长线桥。](https://ironadd.github.io/beiyue-hengshan-3d/) | [beiyue-hengshan-3d](https://github.com/ironadd/beiyue-hengshan-3d) |
 
 ## 本地预览
 
@@ -26,7 +30,7 @@
 - 本站原创代码采用 [MIT 许可](LICENSE)。项目使用 AI 辅助建模，场景与现实有差异，不宜用作实地导航或测绘依据。
 - 顶部山景为 ImageGen 生成的题图。作品缩略图来自各自的 WebGL 场景或 Blender 工程，使用时请查阅对应项目说明。福建土楼展示的是原创的禾安楼。
 - 标题使用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng)，中文衬线使用 Noto Serif SC。随站点提供字形子集和 [Ma Shan Zheng](assets/OFL.txt)、[Noto Serif SC](assets/serif-OFL.txt) 的 OFL 许可。
-- 峨眉山、长白山、黄山、华山的地形使用 Copernicus DEM GLO-30，详见[数据来源、署名与免责声明](assets/DATA.txt)。黄山地标参考了 Mapcarta，地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。
+- 部分山岳项目的地形使用 Copernicus DEM GLO-30，详见[数据来源、署名与免责声明](assets/DATA.txt)。部分地标参考了 Mapcarta，地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。
 
 produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 

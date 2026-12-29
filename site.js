@@ -24,19 +24,41 @@ document.addEventListener('focusin', (event) => {
   if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
 });
 
-for (const button of filters) {
-  button.addEventListener('click', () => {
-    const kind = button.dataset.filter;
-    for (const b of filters) b.setAttribute('aria-pressed', String(b === button));
-    let count = 0;
-    for (const card of projects) {
-      card.hidden = kind !== 'all' && card.dataset.kind !== kind;
-      if (!card.hidden) count++;
-    }
-    select('#count').textContent = String(count).padStart(2, '0');
-  });
+const query = select('#query');
+const tokens = (s) => s.toLowerCase().replace(/[\s·、，。-]+/gu, '');
+const entries = projects.map((card) => [
+  card,
+  tokens(
+    card.querySelector('.place').textContent +
+      (card.dataset.keywords || '') +
+      card.querySelector('a.scene').pathname,
+  ),
+]);
+function refresh() {
+  const kind = filters.find((b) => b.getAttribute('aria-pressed') === 'true').dataset.filter;
+  const terms = query.value.trim().split(/\s+/u).map(tokens);
+  let count = 0;
+  for (const [card, keywords] of entries) {
+    card.hidden =
+      (kind !== 'all' && card.dataset.kind !== kind) || terms.some((t) => !keywords.includes(t));
+    if (!card.hidden) count++;
+  }
+  select('#count').textContent = String(count).padStart(2, '0');
+  select('#empty').hidden = !!count;
+  select('#random').disabled = !count;
 }
-
+for (const button of filters)
+  button.addEventListener('click', () => {
+    for (const b of filters) b.setAttribute('aria-pressed', String(b === button));
+    refresh();
+  });
+query.addEventListener('input', refresh);
+select('#reset').addEventListener('click', () => {
+  query.value = '';
+  filters[0].click();
+  query.focus();
+});
+refresh();
 select('#random').addEventListener('click', () => {
   const pool = projects.filter((card) => !card.hidden);
   const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -51,7 +73,8 @@ for (const button of all('[data-open]')) {
       setMenu(false);
       menu.focus();
     }
-    for (const file of all('[data-asset]')) file.classList.toggle('focus', file.dataset.asset === item);
+    for (const file of all('[data-asset]'))
+      file.classList.toggle('focus', file.dataset.asset === item);
     dialog.showModal();
     dialog.scrollTop = 0;
     dialog.querySelector('.focus')?.focus();
@@ -63,6 +86,7 @@ for (const dialog of all('dialog')) {
   dialog.addEventListener('click', (e) => {
     if (e.target !== dialog) return;
     const { top, bottom, left, right } = dialog.getBoundingClientRect();
-    if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close();
+    if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom)
+      dialog.close();
   });
 }

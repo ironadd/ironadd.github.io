@@ -903,3 +903,74 @@ dialog p a {
     transition: none !important;
   }
 }
+
+.find-project {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--grey);
+  padding: 6px 13px;
+  margin-left: auto;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: #ffffff04;
+}
+.find-project:focus-within {
+  border-color: var(--gold);
+}
+.find-project .ico {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+}
+.find-project input {
+  outline: none;
+  border: 0;
+  color: var(--paper);
+  font: inherit;
+  font-size: 14px;
+  background: transparent;
+  width: 166px;
+  min-width: 0;
+}
+.find-project input::placeholder {
+  color: #a1aaad;
+}
+#empty {
+  padding: 32px 0;
+  color: var(--grey);
+}
+#reset {
+  color: var(--gold);
+  text-decoration: underline;
+}
+#random:disabled {
+  opacity: 0.48;
+}
+@media (max-width: 820px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .find-project {
+    order: 3;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .find-project input {
+    width: 100%;
+    font-size: 16px;
+  }
+}
+dialog {
+  padding-top: 0;
+  scroll-padding-top: 88px;
+}
+.dialog-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #141e23;
+  padding: 22px 0 12px;
+}
