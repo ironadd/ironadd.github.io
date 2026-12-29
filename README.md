@@ -28,6 +28,10 @@
 | 五台山 | [从塔院寺转经廊走到显通寺，登菩萨顶。](https://ironadd.github.io/wutaishan-3d/) | [wutaishan-3d](https://github.com/ironadd/wutaishan-3d) |
 | 九寨沟 | [沿栈道从熊猫海走到卧龙海，途经诺日朗瀑布。](https://ironadd.github.io/jiuzhaigou-3d/) | [jiuzhaigou-3d](https://github.com/ironadd/jiuzhaigou-3d) |
 | 梅里雪山 | [在雾浓顶看日照金山，到雨崩和明永冰川徒步。](https://ironadd.github.io/meilixueshan-3d/) | [meilixueshan-3d](https://github.com/ironadd/meilixueshan-3d) |
+| 黄龙 | [从迎宾池沿金沙铺地走到五彩池，绕古寺沿东林栈道返回。](https://ironadd.github.io/huanglong-3d/) | [huanglong-3d](https://github.com/ironadd/huanglong-3d) |
+| 雁荡山 | [从灵峰观音洞到灵岩寺，越马鞍岭看大龙湫。](https://ironadd.github.io/yandangshan-3d/) | [yandangshan-3d](https://github.com/ironadd/yandangshan-3d) |
+| 九华山 | [由九华街过闵园、古拜经台和天台寺，登十王峰。](https://ironadd.github.io/jiuhuashan-3d/) | [jiuhuashan-3d](https://github.com/ironadd/jiuhuashan-3d) |
+| 四姑娘山 | [在猫鼻梁看四峰，沿双桥沟红杉林木道走向山谷。](https://ironadd.github.io/siguniangshan-3d/) | [siguniangshan-3d](https://github.com/ironadd/siguniangshan-3d) |
 
 ## 本地预览
 
