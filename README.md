@@ -24,6 +24,10 @@
 | 武夷山 | [从星村乘筏顺流至武夷宫，登天游峰看河湾。](https://ironadd.github.io/wuyishan-3d/) | [wuyishan-3d](https://github.com/ironadd/wuyishan-3d) |
 | 嵩山 | [从三皇寨过连天吊桥，沿书册崖走到少林寺。](https://ironadd.github.io/songshan-3d/) | [songshan-3d](https://github.com/ironadd/songshan-3d) |
 | 玉龙雪山 | [走过雪坡横桥，沿木梯登上 4680 观景台。](https://ironadd.github.io/yulongxueshan-3d/) | [yulongxueshan-3d](https://github.com/ironadd/yulongxueshan-3d) |
+| 三清山 | [走过南清园和西海岸栈道，登玉京峰。](https://ironadd.github.io/sanqingshan-3d/) | [sanqingshan-3d](https://github.com/ironadd/sanqingshan-3d) |
+| 五台山 | [从塔院寺转经廊走到显通寺，登菩萨顶。](https://ironadd.github.io/wutaishan-3d/) | [wutaishan-3d](https://github.com/ironadd/wutaishan-3d) |
+| 九寨沟 | [沿栈道从熊猫海走到卧龙海，途经诺日朗瀑布。](https://ironadd.github.io/jiuzhaigou-3d/) | [jiuzhaigou-3d](https://github.com/ironadd/jiuzhaigou-3d) |
+| 梅里雪山 | [在雾浓顶看日照金山，到雨崩和明永冰川徒步。](https://ironadd.github.io/meilixueshan-3d/) | [meilixueshan-3d](https://github.com/ironadd/meilixueshan-3d) |
 
 ## 本地预览
 
