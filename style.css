@@ -662,6 +662,16 @@ dialog p a {
     grid-template-columns: 1fr 2.5fr;
   }
 }
+@media (min-width: 671px) and (max-width: 790px) {
+  .github span,
+  .github .i-out {
+    display: none;
+  }
+  .mast,
+  nav {
+    gap: 18px;
+  }
+}
 @media (max-width: 670px) {
   .mast {
     gap: 18px;
@@ -996,4 +1006,159 @@ dialog {
 }
 #downloads .dialog-top + p {
   margin-top: 0;
+}
+
+#routes {
+  width: min(620px, 94vw);
+  scroll-padding-top: 189px;
+  height: min(760px, 90dvh);
+  max-height: 90dvh;
+}
+#routes .dialog-top {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+#routes .find-project {
+  width: 100%;
+  order: initial;
+  margin: 0;
+}
+#route-query {
+  flex: 1;
+  width: 0;
+}
+#route-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.route-samples {
+  display: flex;
+  gap: 7px;
+  width: 100%;
+  overflow: auto;
+  white-space: nowrap;
+}
+.route-samples button {
+  border-radius: 28px;
+  border: 1px solid var(--rule);
+  color: #c3cfd2;
+  padding: 3px 13px;
+  font-size: 13px;
+}
+.route-samples button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+#routes .dialog-top + p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#route-list {
+  margin-top: 13px;
+  border-top: 1px solid var(--rule);
+}
+#route-list details {
+  border-bottom: 1px solid var(--rule);
+}
+#route-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 3px;
+}
+#route-list summary::-webkit-details-marker {
+  display: none;
+}
+#route-list summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid var(--gold);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin: 0 5px 4px 2px;
+}
+#route-list details[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 6px;
+}
+#route-list summary img {
+  width: 80px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+#route-list summary strong {
+  font: 600 18px/1.4 var(--serif);
+  letter-spacing: .04em;
+}
+#route-list summary small {
+  display: block;
+  margin-top: 3px;
+  font: 12px/1.45 'Segoe UI', sans-serif;
+  color: var(--grey);
+  letter-spacing: .04em;
+}
+#route-list summary span {
+  color: var(--gold);
+  font-size: 13px;
+  margin-left: auto;
+}
+.line {
+  padding: 12px 12px 14px;
+  border-top: 1px solid #ffffff12;
+  background: #ffffff03;
+}
+.line > a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.55;
+}
+.line > a span {
+  font-size: 13px;
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--gold);
+}
+.stations {
+  margin: 5px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+}
+.stations a {
+  padding: 4px 0;
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.stations a:not(:last-child)::after {
+  content: '›';
+  color: #73848c;
+  margin-left: 10px;
+}
+#route-reset, .stations a.hit, .stations a:hover, .line > a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px) {
+  #routes { padding-inline: 14px; }
+  #route-list summary { gap: 9px; }
+  #route-list summary img { width: 62px; height: 48px; }
+  #route-list summary strong { font-size: 16px; }
+  .route-samples { gap: 5px; }
+  .route-samples button { flex: 1; padding: 4px 6px; }
+  .line { padding-inline: 6px; }
+  .stations a { padding-block: 6px; }
+}
+@media (max-height: 470px) {
+  #routes .route-samples { display: none; }
+  #routes .dialog-top { padding-top: 6px; row-gap: 7px; }
+  #routes { scroll-padding-top: 105px; }
 }

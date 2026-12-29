@@ -10,15 +10,16 @@
     />
     <meta name="theme-color" content="#0b1216" />
     <meta property="og:title" content="山河入境 · ironadd" />
-    <meta property="og:description" content="在浏览器中漫游中国山岳与古建，探索26个开源三维场景。" />
+    <meta property="og:description" content="在浏览器中漫游中国山岳与古建，探索35个开源三维场景。" />
     <meta property="og:image" content="https://ironadd.github.io/assets/summit.webp" />
     <meta property="og:url" content="https://ironadd.github.io/" />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://ironadd.github.io/" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/landscape.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css" />
-    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=ac1eda8c7a" />
+    <script src="routes.js?v=eb6823eb2b" defer></script>
+    <script src="site.js?v=e79ba99012" defer></script>
   </head>
   <body id="top">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -81,6 +82,7 @@
         >
         <nav aria-label="主导航" id="nav">
           <a href="#works">作品集</a>
+          <button data-open="routes" hidden>游线索引</button>
           <button data-open="downloads">模型下载</button>
           <a href="#about">关于我</a>
         </nav>
@@ -124,7 +126,7 @@
       </section>
       <section class="wrap works" aria-labelledby="work-title" id="works">
         <div class="toolbar">
-          <h2 id="work-title">作品集 <span id="count" aria-live="polite">26</span></h2>
+          <h2 id="work-title">作品集 <span id="count" aria-live="polite">35</span></h2>
           <label class="find-project"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.5 15.5 5.5 5.5"/></svg><input id="query" type="search" autocomplete="off" aria-label="搜索景点或地区" placeholder="搜索景点或地区"></label>
           <div class="filters" role="group" aria-label="按类别筛选">
             <button aria-pressed="true" data-filter="all">
@@ -1148,6 +1150,366 @@
               </button>
             </div>
           </article>
+          <article class="project" data-kind="mountain" data-keywords="乘画舫过阳元山桥，经别传禅寺、丹梯铁索登上长老峰。">
+            <a class="scene" aria-label="在线游览丹霞山" href="https://ironadd.github.io/danxiashan-3d/">
+              <img
+                src="assets/danxiashan.webp"
+                alt="锦江绕过连片赤壁与长老峰"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>丹霞山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >广东 · 韶关</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/danxiashan-3d" aria-label="查看丹霞山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/danxiashan-3d/#piers/walk/1/0" aria-label="丹霞山游船路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >游船</a
+              >
+              <button data-open="downloads" data-id="danxiashan" aria-label="下载丹霞山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="从渡口走到海印池，沿双沙到法雨寺，再登香云路到佛顶山。">
+            <a class="scene" aria-label="在线游览普陀山" href="https://ironadd.github.io/putuoshan-3d/">
+              <img
+                src="assets/putuoshan.webp"
+                alt="南海观音的法轮与璎珞"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>普陀山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >浙江 · 舟山</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/putuoshan-3d" aria-label="查看普陀山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/putuoshan-3d/#ferry/walk/1/0" aria-label="普陀山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="putuoshan" aria-label="下载普陀山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="从北门乘车看四座观景台，走七彩屏栈道，坐热气球俯瞰彩丘。">
+            <a class="scene" aria-label="在线游览张掖七彩丹霞" href="https://ironadd.github.io/zhangye-danxia-3d/">
+              <img
+                src="assets/zhangye-danxia.webp"
+                alt="虹霞台上空的热气球与彩丘"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>张掖七彩丹霞</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >甘肃 · 张掖</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/zhangye-danxia-3d" aria-label="查看张掖七彩丹霞源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/zhangye-danxia-3d/#north/walk/1/0" aria-label="张掖七彩丹霞乘车路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >乘车</a
+              >
+              <button data-open="downloads" data-id="zhangye-danxia" aria-label="下载张掖七彩丹霞模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="过天师洞登老君阁，坐月城湖索道，再到泰安古镇走后山环线。">
+            <a class="scene" aria-label="在线游览青城山" href="https://ironadd.github.io/qingchengshan-3d/">
+              <img
+                src="assets/qingchengshan.webp"
+                alt="青城山门与古木"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>青城山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >四川 · 都江堰</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/qingchengshan-3d" aria-label="查看青城山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/qingchengshan-3d/#front/walk/1/0" aria-label="青城山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="qingchengshan" aria-label="下载青城山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="从南岳古镇进大庙，过忠烈祠和半山亭，登南天门到祝融殿。">
+            <a class="scene" aria-label="在线游览南岳衡山" href="https://ironadd.github.io/nanyue-hengshan-3d/">
+              <img
+                src="assets/nanyue-hengshan.webp"
+                alt="祝融峰顶的石殿与叠台"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>南岳衡山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >湖南 · 衡阳</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/nanyue-hengshan-3d" aria-label="查看南岳衡山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/nanyue-hengshan-3d/#town/walk/1/0" aria-label="南岳衡山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="nanyue-hengshan" aria-label="下载南岳衡山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="沿河看牦牛牧场，到冲古寺和珍珠海，再翻过牛奶海上方的山脊。">
+            <a class="scene" aria-label="在线游览稻城亚丁" href="https://ironadd.github.io/daocheng-yading-3d/">
+              <img
+                src="assets/daocheng-yading.webp"
+                alt="洛绒牛场望向央迈勇"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>稻城亚丁</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >四川 · 稻城</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/daocheng-yading-3d" aria-label="查看稻城亚丁源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/daocheng-yading-3d/#luorong/walk/1/0" aria-label="稻城亚丁徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="daocheng-yading" aria-label="下载稻城亚丁模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="沿西梯登上沙脊，穿过鸣月阁看倒影，跟随驼队到东山顶。">
+            <a class="scene" aria-label="在线游览鸣沙山月牙泉" href="https://ironadd.github.io/mingshashan-3d/">
+              <img
+                src="assets/mingshashan.webp"
+                alt="鸣月阁与一弯泉水"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>鸣沙山月牙泉</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >甘肃 · 敦煌</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/mingshashan-3d" aria-label="查看鸣沙山月牙泉源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/mingshashan-3d/#gate/walk/11/0" aria-label="鸣沙山月牙泉徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="mingshashan" aria-label="下载鸣沙山月牙泉模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="从登封桥沿霞客古道上山，经月华天街转往岩壁下的玉虚宫。">
+            <a class="scene" aria-label="在线游览齐云山" href="https://ironadd.github.io/qiyunshan-3d/">
+              <img
+                src="assets/qiyunshan.webp"
+                alt="月华天街、太素宫与香炉峰"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>齐云山</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >安徽 · 休宁</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/qiyunshan-3d" aria-label="查看齐云山源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/qiyunshan-3d/#bridge/walk/1/0" aria-label="齐云山徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="qiyunshan" aria-label="下载齐云山模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
+          <article class="project" data-kind="mountain" data-keywords="沿天池北岸走向定海神针，越过连心桥，从马牙山俯瞰湖面。">
+            <a class="scene" aria-label="在线游览天山天池" href="https://ironadd.github.io/tianshan-tianchi-3d/">
+              <img
+                src="assets/tianshan-tianchi.webp"
+                alt="天池与博格达峰"
+                loading="lazy"
+                width="880"
+                height="495"
+              />
+              <span class="launch"
+                ><svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24">
+                  <use href="#sym-out"></use></svg
+              ></span>
+              <div class="place">
+                <h3>天山天池</h3>
+                <span
+                  ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
+                    <use href="#sym-pin"></use></svg
+                  >新疆 · 阜康</span
+                >
+              </div>
+            </a>
+            <div class="actions">
+              <a href="https://github.com/ironadd/tianshan-tianchi-3d" aria-label="查看天山天池源码"
+                ><svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24">
+                  <use href="#sym-code"></use></svg
+                >源码</a
+              >
+              <a href="https://ironadd.github.io/tianshan-tianchi-3d/#tianchi/walk/1/0" aria-label="天山天池徒步路线"
+                ><svg aria-hidden="true" class="ico i-compass" viewBox="0 0 24 24">
+                  <use href="#sym-compass"></use></svg
+                >徒步</a
+              >
+              <button data-open="downloads" data-id="tianshan-tianchi" aria-label="下载天山天池模型">
+                <svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+                  <use href="#sym-download"></use></svg
+                >模型
+              </button>
+            </div>
+          </article>
         </div>
       </section>
       <section id="about" class="wrap about" aria-labelledby="me">
@@ -1191,6 +1553,27 @@
         ><svg aria-hidden="true" class="ico i-up" viewBox="0 0 24 24"><use href="#sym-up"></use></svg
       ></a>
     </footer>
+    <dialog id="routes" aria-labelledby="routes-title">
+      <div class="dialog-top">
+        <h2 id="routes-title">游线索引</h2>
+        <button class="close" aria-label="关闭">
+          <svg aria-hidden="true" class="ico i-close" viewBox="0 0 24 24"><use href="#sym-close"></use></svg>
+        </button>
+        <label class="find-project">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.8"/><path d="m15.5 15.5 5.5 5.5"/>
+          </svg>
+          <input id="route-query" type="search" autocomplete="off" aria-label="搜索游线" placeholder="搜索景点、路线或站名">
+          <span id="route-count" aria-live="polite"></span>
+        </label>
+        <div class="route-samples" role="group" aria-label="常用搜索">
+          <button>热气球</button><button>乘驼</button><button>索道</button><button>竹筏</button><button>环线</button>
+        </div>
+      </div>
+      <p>展开景区，选一条路线出发，也可以直接跳到沿途站点。里程按三维场景计算。</p>
+      <div id="route-list"></div>
+      <p id="route-empty" hidden>没有匹配的路线。<button type="button" id="route-reset">查看所有游线</button></p>
+    </dialog>
     <dialog id="downloads" aria-labelledby="download-title">
       <div class="dialog-top">
         <h2 id="download-title">模型下载</h2>
@@ -1458,6 +1841,105 @@
           <img width="74" height="52" src="assets/gonggashan.webp" alt="" loading="lazy" />
           <div>贡嘎山<small>Blender · GLB</small></div>
           <span>377.8 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="danxiashan"
+          href="https://github.com/ironadd/danxiashan-3d/releases/download/v1.0.0/danxiashan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/danxiashan.webp" alt="" loading="lazy" />
+          <div>丹霞山<small>Blender · GLB</small></div>
+          <span>898.3 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="putuoshan"
+          href="https://github.com/ironadd/putuoshan-3d/releases/download/v1.0.0/putuoshan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/putuoshan.webp" alt="" loading="lazy" />
+          <div>普陀山<small>Blender · GLB</small></div>
+          <span>329.7 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="zhangye-danxia"
+          href="https://github.com/ironadd/zhangye-danxia-3d/releases/download/v1.0.0/zhangye-danxia-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/zhangye-danxia.webp" alt="" loading="lazy" />
+          <div>张掖七彩丹霞<small>Blender · GLB</small></div>
+          <span>365.3 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="qingchengshan"
+          href="https://github.com/ironadd/qingchengshan-3d/releases/download/v1.0.0/qingchengshan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/qingchengshan.webp" alt="" loading="lazy" />
+          <div>青城山<small>Blender · GLB</small></div>
+          <span>495.2 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="nanyue-hengshan"
+          href="https://github.com/ironadd/nanyue-hengshan-3d/releases/download/v1.0.0/nanyue-hengshan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/nanyue-hengshan.webp" alt="" loading="lazy" />
+          <div>南岳衡山<small>Blender · GLB</small></div>
+          <span>339.7 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="daocheng-yading"
+          href="https://github.com/ironadd/daocheng-yading-3d/releases/download/v1.0.0/daocheng-yading-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/daocheng-yading.webp" alt="" loading="lazy" />
+          <div>稻城亚丁<small>Blender · GLB</small></div>
+          <span>424.8 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="mingshashan"
+          href="https://github.com/ironadd/mingshashan-3d/releases/download/v1.0.0/mingshashan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/mingshashan.webp" alt="" loading="lazy" />
+          <div>鸣沙山月牙泉<small>Blender · GLB</small></div>
+          <span>572.0 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="qiyunshan"
+          href="https://github.com/ironadd/qiyunshan-3d/releases/download/v1.0.0/qiyunshan-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/qiyunshan.webp" alt="" loading="lazy" />
+          <div>齐云山<small>Blender · GLB</small></div>
+          <span>620.3 MB</span
+          ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
+            <use href="#sym-download"></use></svg
+        ></a>
+        <a
+          class="file"
+          data-asset="tianshan-tianchi"
+          href="https://github.com/ironadd/tianshan-tianchi-3d/releases/download/v1.0.0/tianshan-tianchi-3d-models.zip"
+        >
+          <img width="74" height="52" src="assets/tianshan-tianchi.webp" alt="" loading="lazy" />
+          <div>天山天池<small>Blender · GLB</small></div>
+          <span>402.5 MB</span
           ><svg aria-hidden="true" class="ico i-download" viewBox="0 0 24 24">
             <use href="#sym-download"></use></svg
         ></a>

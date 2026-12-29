@@ -4,6 +4,8 @@
 
 在浏览器里游览中国山岳与古建。作品集按山岳、古建分类，可以从场景封面进入游览，也可直接跳到徒步起点和建筑机位。打开「模型下载」，按景点、地区或游线搜索 Blender 工程与 GLB 模型。
 
+在[游线索引](https://ironadd.github.io/#routes)中可以按景区、路线或站名搜索。当前收录 31 个景区的 217 条路线。点击路线名称会从起点出发，点击站名则直接到达途中相应的位置。里程按三维模型计算，部分路线共用路段。
+
 ## 项目
 
 | 景点 | 在线游览 | 源码与说明 |
@@ -34,10 +36,19 @@
 | 四姑娘山 | [在猫鼻梁看四峰，沿双桥沟红杉林木道走向山谷。](https://ironadd.github.io/siguniangshan-3d/) | [siguniangshan-3d](https://github.com/ironadd/siguniangshan-3d) |
 | 龙虎山 | [乘竹筏看仙水岩崖墓，上岸踏入象鼻山栈道。](https://ironadd.github.io/longhushan-3d/) | [longhushan-3d](https://github.com/ironadd/longhushan-3d) |
 | 贡嘎山 | [看冷嘎措里的主峰倒影，穿过古贡嘎寺，再到海螺沟看冰瀑。](https://ironadd.github.io/gonggashan-3d/) | [gonggashan-3d](https://github.com/ironadd/gonggashan-3d) |
+| 丹霞山 | [乘画舫过阳元山桥，经别传禅寺、丹梯铁索登上长老峰。](https://ironadd.github.io/danxiashan-3d/) | [danxiashan-3d](https://github.com/ironadd/danxiashan-3d) |
+| 普陀山 | [从渡口走到海印池，沿双沙到法雨寺，再登香云路到佛顶山。](https://ironadd.github.io/putuoshan-3d/) | [putuoshan-3d](https://github.com/ironadd/putuoshan-3d) |
+| 张掖七彩丹霞 | [从北门乘车看四座观景台，走七彩屏栈道，坐热气球俯瞰彩丘。](https://ironadd.github.io/zhangye-danxia-3d/) | [zhangye-danxia-3d](https://github.com/ironadd/zhangye-danxia-3d) |
+| 青城山 | [过天师洞登老君阁，坐月城湖索道，再到泰安古镇走后山环线。](https://ironadd.github.io/qingchengshan-3d/) | [qingchengshan-3d](https://github.com/ironadd/qingchengshan-3d) |
+| 南岳衡山 | [从南岳古镇进大庙，过忠烈祠和半山亭，登南天门到祝融殿。](https://ironadd.github.io/nanyue-hengshan-3d/) | [nanyue-hengshan-3d](https://github.com/ironadd/nanyue-hengshan-3d) |
+| 稻城亚丁 | [沿河看牦牛牧场，到冲古寺和珍珠海，再翻过牛奶海上方的山脊。](https://ironadd.github.io/daocheng-yading-3d/) | [daocheng-yading-3d](https://github.com/ironadd/daocheng-yading-3d) |
+| 鸣沙山月牙泉 | [沿西梯登上沙脊，穿过鸣月阁看倒影，跟随驼队到东山顶。](https://ironadd.github.io/mingshashan-3d/) | [mingshashan-3d](https://github.com/ironadd/mingshashan-3d) |
+| 齐云山 | [从登封桥沿霞客古道上山，经月华天街转往岩壁下的玉虚宫。](https://ironadd.github.io/qiyunshan-3d/) | [qiyunshan-3d](https://github.com/ironadd/qiyunshan-3d) |
+| 天山天池 | [沿天池北岸走向定海神针，越过连心桥，从马牙山俯瞰湖面。](https://ironadd.github.io/tianshan-tianchi-3d/) | [tianshan-tianchi-3d](https://github.com/ironadd/tianshan-tianchi-3d) |
 
 ## 本地预览
 
-网页是纯静态文件。克隆仓库，在根目录运行 `python -m http.server 8000 --bind 127.0.0.1` 后访问 `http://localhost:8000`。部署从 main 分支根目录发布，无需构建。增加作品时，在 `index.html` 的作品列表中加入对应的 article 和缩略图，更新初始计数与资源文件清单。
+网页是纯静态文件。克隆仓库，在根目录运行 `python -m http.server 8000 --bind 127.0.0.1` 后访问 `http://localhost:8000`。部署从 main 分支根目录发布，无需构建。增加作品时，在 `index.html` 的作品列表中加入对应的 article 和缩略图，更新初始计数与资源文件清单。支持按里程定位的项目还可以在 `routes.js` 中按景区内的路线顺序添加路线名称、视角 ID、总长和站名里程对。长度以米为单位。
 
 ## 来源与许可
 

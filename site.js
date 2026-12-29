@@ -121,3 +121,121 @@ for (const dialog of all('dialog')) {
       dialog.close();
   });
 }
+
+const routeDialog = select('#routes');
+const routeInput = select('#route-query');
+const samples = all('.route-samples button');
+const openRoutes = select('[data-open="routes"]');
+const routeList = select('#route-list');
+const routeIndex = [];
+const labelDistance = (m) => (m < 1000 ? m + ' m' : (m / 1000).toFixed(2) + ' km');
+
+function make(tag, text, parent) {
+  const element = document.createElement(tag);
+  if (text !== '') element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function routeGroup({ slug, lines }) {
+  const card = projects.find((el) => el.querySelector('[data-id]')?.dataset.id === slug);
+  if (!card) return;
+  const scene = card.querySelector('a.scene');
+  const block = make('details', '', routeList);
+  const header = make('summary', '', block);
+  const image = make('img', '', header);
+  image.loading = 'lazy';
+  image.alt = '';
+  image.src = scene.querySelector('img').src;
+  const title = scene.querySelector('h3').textContent;
+  const label = make('strong', title, header);
+  make('small', scene.querySelector('.place span').textContent.trim(), label);
+  const count = make('span', '', header);
+  const region = tokens(scene.querySelector('.place').textContent + slug);
+  const rows = lines.map(([name, view, metres, stops], index) => {
+    const url = scene.href + '#' + view + '/walk/' + (index + 1) + '/';
+    const row = make('div', '', block);
+    row.className = 'line';
+    const departure = make('a', name, row);
+    departure.href = url + '0';
+    make('span', labelDistance(metres) + ' ↗', departure);
+    const stopNames = stops.map(([stop]) => tokens(stop));
+    const keywords = [region, tokens(name), ...stopNames];
+    let list;
+    function show(terms) {
+      if (!list) {
+        list = make('div', '', row);
+        list.className = 'stations';
+        for (const [stop, d] of stops) {
+          const station = make('a', stop, list);
+          station.href = url + d;
+          station.title = name + ' · ' + labelDistance(d);
+          station.setAttribute('aria-label', title + ' · ' + name + ' · ' + stop + ' ' + d + ' m');
+        }
+      }
+      for (let i = 0; i < list.children.length; i++)
+        list.children[i].classList.toggle('hit', terms.some((t) => stopNames[i].includes(t)));
+    }
+    return { row, keywords, show };
+  });
+  function drawStations() {
+    const terms = words(routeInput).filter(Boolean);
+    for (const item of rows) if (!item.row.hidden) item.show(terms);
+  }
+  block.addEventListener('toggle', () => {
+    if (block.open) drawStations();
+  });
+  routeIndex.push({ block, rows, count, drawStations });
+}
+
+function findRoutes(quick = '') {
+  if (!routeIndex.length) scenicRoutes.forEach(routeGroup);
+  const terms = words(routeInput).filter(Boolean);
+  let total = 0;
+  for (const { block, rows, count, drawStations } of routeIndex) {
+    let n = 0;
+    for (const { row, keywords } of rows) {
+      const routeName = keywords[1];
+      const aliases = { '竹筏': /筏/, '索道': /索道|缆车/ };
+      const matchingName = aliases[quick]?.test(routeName) ?? routeName.includes(quick);
+      row.hidden = quick ? !matchingName :
+        !terms.every((term) => keywords.some((key) => key.includes(term)));
+      if (!row.hidden) n++;
+    }
+    block.hidden = !n;
+    block.open = !!(n && terms.length);
+    if (block.open) drawStations();
+    count.textContent = n + ' 条';
+    total += n;
+  }
+  for (const b of samples)
+    b.setAttribute('aria-pressed', String(quick === b.textContent));
+  select('#route-count').textContent = total + ' 条';
+  select('#route-empty').hidden = total > 0;
+  routeDialog.scrollTop = 0;
+}
+if (typeof scenicRoutes !== 'undefined') {
+  openRoutes.hidden = false;
+  openRoutes.addEventListener('click', () => {
+    routeInput.value = '';
+    findRoutes();
+  });
+  routeInput.addEventListener('input', () => findRoutes());
+  for (const b of samples) b.addEventListener('click', () => {
+    routeInput.value = b.getAttribute('aria-pressed') === 'true' ? '' : b.textContent;
+    findRoutes(routeInput.value);
+  });
+  select('#route-reset').addEventListener('click', () => {
+    routeInput.value = '';
+    findRoutes();
+    routeInput.focus();
+  });
+  function openIndex() {
+    if (location.hash === '#routes' && !routeDialog.open) openRoutes.click();
+  }
+  routeDialog.addEventListener('close', () => {
+    if (location.hash === '#routes') history.replaceState(null, '', location.pathname + location.search);
+  });
+  window.addEventListener('hashchange', openIndex);
+  openIndex();
+}
