@@ -26,14 +26,13 @@ document.addEventListener('focusin', (event) => {
 
 const query = select('#query');
 const tokens = (s) => s.toLowerCase().replace(/[\s·、，。-]+/gu, '');
-const entries = projects.map((card) => [
-  card,
+const sceneTokens = (card) =>
   tokens(
     card.querySelector('.place').textContent +
       (card.dataset.keywords || '') +
       card.querySelector('a.scene').pathname,
-  ),
-]);
+  );
+const entries = projects.map((card) => [card, sceneTokens(card)]);
 const words = (input) => input.value.trim().split(/\s+/u).map(tokens);
 function refresh() {
   const kind = filters.find((b) => b.getAttribute('aria-pressed') === 'true').dataset.filter;
@@ -41,25 +40,40 @@ function refresh() {
   let count = 0;
   for (const [card, keywords] of entries) {
     card.hidden =
-      (kind !== 'all' && card.dataset.kind !== kind) || terms.some((t) => !keywords.includes(t));
+      (kind !== 'all' && card.dataset.kind !== kind && card.dataset.theme !== kind) || terms.some((t) => !keywords.includes(t));
     if (!card.hidden) count++;
   }
   select('#count').textContent = String(count).padStart(2, '0');
   select('#empty').hidden = !!count;
   select('#random').disabled = !count;
 }
-for (const button of filters)
+// Shared links remember the collection, never a visitor's search text.
+function applyTheme(theme, updateAddress) {
+  const active = filters.find((b) => b.dataset.filter === theme) || filters[0];
+  for (const b of filters) b.setAttribute('aria-pressed', String(b === active));
+  refresh();
+  if (!updateAddress || location.protocol === 'file:') return;
+  const url = new URL(location.href);
+  if (active === filters[0]) url.searchParams.delete('theme');
+  else url.searchParams.set('theme', active.dataset.filter);
+  url.hash = 'works';
+  history.replaceState(history.state, '', url);
+}
+for (const button of filters) {
   button.addEventListener('click', () => {
-    for (const b of filters) b.setAttribute('aria-pressed', String(b === button));
-    refresh();
+    const repeat = button.getAttribute('aria-pressed') === 'true';
+    applyTheme(repeat ? 'all' : button.dataset.filter, true);
   });
+}
+const readTheme = () => applyTheme(new URL(location.href).searchParams.get('theme'), false);
+window.addEventListener('popstate', readTheme);
 query.addEventListener('input', refresh);
 select('#reset').addEventListener('click', () => {
   query.value = '';
   filters[0].click();
   query.focus();
 });
-refresh();
+readTheme();
 select('#random').addEventListener('click', () => {
   const pool = projects.filter((card) => !card.hidden);
   const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -151,7 +165,7 @@ function routeGroup({ slug, lines }) {
   const label = make('strong', title, header);
   make('small', scene.querySelector('.place span').textContent.trim(), label);
   const count = make('span', '', header);
-  const region = tokens(scene.querySelector('.place').textContent + slug);
+  const region = sceneTokens(card);
   const rows = lines.map(([name, view, metres, stops], index) => {
     const url = scene.href + '#' + view + '/walk/' + (index + 1) + '/';
     const row = make('div', '', block);
@@ -230,12 +244,21 @@ if (typeof scenicRoutes !== 'undefined') {
     findRoutes();
     routeInput.focus();
   });
-  function openIndex() {
-    if (location.hash === '#routes' && !routeDialog.open) openRoutes.click();
-  }
-  routeDialog.addEventListener('close', () => {
-    if (location.hash === '#routes') history.replaceState(null, '', location.pathname + location.search);
-  });
-  window.addEventListener('hashchange', openIndex);
-  openIndex();
 }
+
+// Links in the GitHub profile can open the same dialogs as the navigation.
+function openLinkedDialog() {
+  const link = all('[data-open]').find((button) =>
+    !button.hidden && '#' + button.dataset.open === location.hash,
+  );
+  if (link && !document.getElementById(link.dataset.open).open) link.click();
+}
+for (const dialog of all('dialog')) {
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#' + dialog.id) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  });
+}
+window.addEventListener('hashchange', openLinkedDialog);
+openLinkedDialog();

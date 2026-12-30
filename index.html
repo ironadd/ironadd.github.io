@@ -3,23 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>山河入境 · ironadd 的三维作品集</title>
+    <title>山河入境 · 数字中国 3D 山河 | Explore China in 3D by ironadd</title>
+    <script defer src="./scenic-visits.js" data-scenic="ironadd.github.io"></script>
     <meta
       name="description"
-      content="在线漫游泰山、峨眉山、长白山、黄山、张家界、梵净山、武当山、北岳恒山、故宫等中国山岳与古建。浏览 ironadd 的 Three.js 开源项目与 Blender 三维模型。"
+      content="在线游览泰山、故宫、黄山、张家界等 35 处中国山岳与古建。探索 217 条游线，获取 Three.js 源码及 Blender 和 GLB 模型。"
     />
     <meta name="theme-color" content="#0b1216" />
-    <meta property="og:title" content="山河入境 · ironadd" />
-    <meta property="og:description" content="在浏览器中漫游中国山岳与古建，探索35个开源三维场景。" />
+    <meta property="og:title" content="山河入境 · 数字中国 3D 山河 | Explore China in 3D by ironadd" />
+    <meta property="og:description" content="从峨眉山的金顶到张掖的七彩丹霞，打开浏览器就能走进 35 个开源三维场景。" />
     <meta property="og:image" content="https://ironadd.github.io/assets/summit.webp" />
+    <meta property="og:image:alt" content="山河入境 · 数字中国 3D 山河" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="山河入境" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content="https://ironadd.github.io/" />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://ironadd.github.io/" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/landscape.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=ac1eda8c7a" />
+    <link rel="stylesheet" href="style.css?v=526f9b2e6a" />
     <script src="routes.js?v=eb6823eb2b" defer></script>
-    <script src="site.js?v=e79ba99012" defer></script>
+    <script src="site.js?v=4e033a040f" defer></script>
   </head>
   <body id="top">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -108,9 +113,9 @@
           height="786"
         />
         <div class="wrap intro">
-          <p class="eyebrow" lang="en">China in 3D</p>
+          <p class="eyebrow" lang="en">Explore China in 3D</p>
           <h1 id="title">山河入境<span class="seal" aria-hidden="true">三维</span></h1>
-          <p class="tagline">用 Three.js 与 Blender，重现中国山岳与古建。</p>
+          <p class="tagline">35 处山岳与古建　·　217 条游线　·　32 份模型</p>
           <div class="ctas">
             <a class="primary" href="#works"
               >探索作品
@@ -127,7 +132,7 @@
       <section class="wrap works" aria-labelledby="work-title" id="works">
         <div class="toolbar">
           <h2 id="work-title">作品集 <span id="count" aria-live="polite">35</span></h2>
-          <label class="find-project"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.5 15.5 5.5 5.5"/></svg><input id="query" type="search" autocomplete="off" aria-label="搜索景点或地区" placeholder="搜索景点或地区"></label>
+          <label class="find-project"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.5 15.5 5.5 5.5"/></svg><input id="query" type="search" autocomplete="off" aria-label="中英文搜索景点或地区" placeholder="搜索景点或地区 · Search"></label>
           <div class="filters" role="group" aria-label="按类别筛选">
             <button aria-pressed="true" data-filter="all">
               <svg aria-hidden="true" class="ico i-grid" viewBox="0 0 24 24"><use href="#sym-grid"></use></svg
@@ -145,9 +150,24 @@
             </button>
           </div>
         </div>
+        <div class="collections">
+          <div class="themes" role="group" aria-label="按主题筛选，再次点击取消">
+            <button type="button" data-filter="peaks" aria-pressed="false" title="The Five Great Mountains">五岳登临</button>
+            <button type="button" data-filter="ice" aria-pressed="false" title="Snow peaks & glaciers">雪峰冰川</button>
+            <button type="button" data-filter="water" aria-pressed="false" title="Lakes, rivers & falls">湖光溪瀑</button>
+            <button type="button" data-filter="rock" aria-pressed="false" title="Pillars & pinnacles">奇峰石林</button>
+            <button type="button" data-filter="red" aria-pressed="false" title="Red cliffs & dunes">丹霞沙海</button>
+            <button type="button" data-filter="temple" aria-pressed="false" title="Temple trails">古道寻寺</button>
+          </div>
+          <a class="series-source" href="https://github.com/ironadd/ironadd.github.io#项目">
+            <svg aria-hidden="true" class="ico i-git" viewBox="0 0 24 24"><use href="#sym-git"></use></svg>
+            系列源码
+            <svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24"><use href="#sym-out"></use></svg>
+          </a>
+        </div>
         <p id="empty" hidden>没有匹配的场景。<button type="button" id="reset">显示全部作品</button></p>
         <div class="grid">
-          <article class="project" data-kind="mountain" data-keywords="泰山十八盘天街玉皇顶南天门">
+          <article class="project" data-kind="mountain" data-theme="peaks" data-keywords="五岳登临 The Five Great Mountains 泰山十八盘天街玉皇顶南天门">
             <a class="scene" aria-label="在线游览泰山" href="https://ironadd.github.io/taishan-3d/">
               <img src="assets/taishan.webp" alt="南天门与岱顶山脊的夕照" width="980" height="610" />
               <span class="launch"
@@ -155,6 +175,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Tai</small>
                 <h3>泰山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -176,7 +197,7 @@
               >
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="金顶十方普贤菩萨接引殿摄身崖">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 金顶十方普贤菩萨接引殿摄身崖">
             <a class="scene" aria-label="在线游览峨眉山" href="https://ironadd.github.io/emeishan-3d/">
               <img src="assets/emeishan.webp" alt="云海之上的十方普贤像与金殿" width="980" height="610" />
               <span class="launch"
@@ -184,6 +205,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Emei</small>
                 <h3>峨眉山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -210,7 +232,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="天池绿渊潭瀑布岳桦林">
+          <article class="project" data-kind="mountain" data-theme="water" data-keywords="湖光溪瀑 Lakes, rivers & falls 天池绿渊潭瀑布岳桦林">
             <a class="scene" aria-label="在线游览长白山" href="https://ironadd.github.io/changbaishan-3d/">
               <img src="assets/changbaishan.webp" alt="俯瞰火山口中的天池" width="980" height="610" />
               <span class="launch"
@@ -218,6 +240,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Changbai Mountain</small>
                 <h3>长白山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -246,7 +269,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="heritage" data-keywords="紫禁城太和殿午门御花园">
+          <article class="project" data-kind="heritage" data-theme="heritage" data-keywords="古城楼阁 Architecture & old towns 紫禁城太和殿午门御花园">
             <a class="scene" aria-label="在线游览故宫" href="https://ironadd.github.io/gugong-3d/">
               <img src="assets/gugong.webp" alt="晚霞中的太和殿与三层台基" width="980" height="610" />
               <span class="launch"
@@ -254,6 +277,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Forbidden City</small>
                 <h3>故宫</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -275,7 +299,7 @@
               >
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="玉屏楼迎客松好汉坡">
+          <article class="project" data-kind="mountain" data-theme="rock" data-keywords="奇峰石林 Pillars & pinnacles 玉屏楼迎客松好汉坡">
             <a class="scene" aria-label="在线游览黄山" href="https://ironadd.github.io/huangshan-3d/">
               <img
                 src="assets/huangshan.webp"
@@ -289,6 +313,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Yellow Mountain</small>
                 <h3>黄山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -315,7 +340,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="heritage" data-keywords="迎薰门市楼南大街">
+          <article class="project" data-kind="heritage" data-theme="heritage" data-keywords="古城楼阁 Architecture & old towns 迎薰门市楼南大街">
             <a class="scene" aria-label="在线游览平遥古城" href="https://ironadd.github.io/pingyao-3d/">
               <img
                 src="assets/pingyao.webp"
@@ -329,6 +354,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Pingyao Ancient City</small>
                 <h3>平遥古城</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -350,7 +376,7 @@
               >
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="镇岳宫青龙背西峰">
+          <article class="project" data-kind="mountain" data-theme="peaks" data-keywords="五岳登临 The Five Great Mountains 镇岳宫青龙背西峰">
             <a class="scene" aria-label="在线游览华山" href="https://ironadd.github.io/huashan-3d/">
               <img
                 src="assets/huashan.webp"
@@ -364,6 +390,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Hua</small>
                 <h3>华山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -390,7 +417,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="heritage" data-keywords="禾安楼客家圆楼">
+          <article class="project" data-kind="heritage" data-theme="heritage" data-keywords="古城楼阁 Architecture & old towns 禾安楼客家圆楼">
             <a class="scene" aria-label="在线游览福建土楼" href="https://ironadd.github.io/fujian-tulou-3d/">
               <img
                 src="assets/tulou.webp"
@@ -404,6 +431,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Fujian Tulou</small>
                 <h3>福建土楼</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -430,7 +458,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="循金鞭溪走入峡谷，乘百龙天梯登袁家界。">
+          <article class="project" data-kind="mountain" data-theme="rock" data-keywords="奇峰石林 Pillars & pinnacles 循金鞭溪走入峡谷，乘百龙天梯登袁家界。">
             <a class="scene" aria-label="在线游览张家界" href="https://ironadd.github.io/zhangjiajie-3d/">
               <img
                 src="assets/zhangjiajie.webp"
@@ -444,6 +472,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Zhangjiajie</small>
                 <h3>张家界</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -470,7 +499,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="过天桥看双殿，循山脊寻找蘑菇石。">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 过天桥看双殿，循山脊寻找蘑菇石。">
             <a class="scene" aria-label="在线游览梵净山" href="https://ironadd.github.io/fanjingshan-3d/">
               <img
                 src="assets/fanjingshan.webp"
@@ -484,6 +513,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Fanjing</small>
                 <h3>梵净山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -510,7 +540,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="自紫霄宫经南岩宫，踏古神道登金顶。">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 自紫霄宫经南岩宫，踏古神道登金顶。">
             <a class="scene" aria-label="在线游览武当山" href="https://ironadd.github.io/wudangshan-3d/">
               <img
                 src="assets/wudangshan.webp"
@@ -524,6 +554,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Wudang Mountains</small>
                 <h3>武当山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -550,7 +581,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从金龙峡进悬空寺，走过南北楼间的长线桥。">
+          <article class="project" data-kind="mountain" data-theme="peaks" data-keywords="五岳登临 The Five Great Mountains 从金龙峡进悬空寺，走过南北楼间的长线桥。">
             <a class="scene" aria-label="在线游览北岳恒山" href="https://ironadd.github.io/beiyue-hengshan-3d/">
               <img
                 src="assets/beiyue-hengshan.webp"
@@ -564,6 +595,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Heng, Shanxi</small>
                 <h3>北岳恒山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -590,7 +622,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="乘索道看天门洞，再登九百九十九级台阶。">
+          <article class="project" data-kind="mountain" data-theme="rock" data-keywords="奇峰石林 Pillars & pinnacles 乘索道看天门洞，再登九百九十九级台阶。">
             <a class="scene" aria-label="在线游览天门山" href="https://ironadd.github.io/tianmenshan-3d/">
               <img
                 src="assets/tianmenshan.webp"
@@ -604,6 +636,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Tianmen Mountain</small>
                 <h3>天门山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -630,7 +663,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从星村乘筏顺流至武夷宫，登天游峰看河湾。">
+          <article class="project" data-kind="mountain" data-theme="water" data-keywords="湖光溪瀑 Lakes, rivers & falls 从星村乘筏顺流至武夷宫，登天游峰看河湾。">
             <a class="scene" aria-label="在线游览武夷山" href="https://ironadd.github.io/wuyishan-3d/">
               <img
                 src="assets/wuyishan.webp"
@@ -644,6 +677,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Wuyi</small>
                 <h3>武夷山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -670,7 +704,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从三皇寨过连天吊桥，沿书册崖走到少林寺。">
+          <article class="project" data-kind="mountain" data-theme="peaks" data-keywords="五岳登临 The Five Great Mountains 从三皇寨过连天吊桥，沿书册崖走到少林寺。">
             <a class="scene" aria-label="在线游览嵩山" href="https://ironadd.github.io/songshan-3d/">
               <img
                 src="assets/songshan.webp"
@@ -684,6 +718,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Song</small>
                 <h3>嵩山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -710,7 +745,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="走过雪坡横桥，沿木梯登上 4680 观景台。">
+          <article class="project" data-kind="mountain" data-theme="ice" data-keywords="雪峰冰川 Snow peaks & glaciers 走过雪坡横桥，沿木梯登上 4680 观景台。">
             <a class="scene" aria-label="在线游览玉龙雪山" href="https://ironadd.github.io/yulongxueshan-3d/">
               <img
                 src="assets/yulongxueshan.webp"
@@ -724,6 +759,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Jade Dragon Snow Mountain</small>
                 <h3>玉龙雪山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -750,7 +786,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="走过南清园和西海岸栈道，登玉京峰。">
+          <article class="project" data-kind="mountain" data-theme="rock" data-keywords="奇峰石林 Pillars & pinnacles 走过南清园和西海岸栈道，登玉京峰。">
             <a class="scene" aria-label="在线游览三清山" href="https://ironadd.github.io/sanqingshan-3d/">
               <img
                 src="assets/sanqingshan.webp"
@@ -764,6 +800,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Sanqing</small>
                 <h3>三清山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -790,7 +827,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从塔院寺转经廊走到显通寺，登菩萨顶。">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 从塔院寺转经廊走到显通寺，登菩萨顶。">
             <a class="scene" aria-label="在线游览五台山" href="https://ironadd.github.io/wutaishan-3d/">
               <img
                 src="assets/wutaishan.webp"
@@ -804,6 +841,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Wutai</small>
                 <h3>五台山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -830,7 +868,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="沿栈道从熊猫海走到卧龙海，途经诺日朗瀑布。">
+          <article class="project" data-kind="mountain" data-theme="water" data-keywords="湖光溪瀑 Lakes, rivers & falls 沿栈道从熊猫海走到卧龙海，途经诺日朗瀑布。">
             <a class="scene" aria-label="在线游览九寨沟" href="https://ironadd.github.io/jiuzhaigou-3d/">
               <img
                 src="assets/jiuzhaigou.webp"
@@ -844,6 +882,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Jiuzhaigou Valley</small>
                 <h3>九寨沟</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -870,7 +909,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="在雾浓顶看日照金山，到雨崩和明永冰川徒步。">
+          <article class="project" data-kind="mountain" data-theme="ice" data-keywords="雪峰冰川 Snow peaks & glaciers 在雾浓顶看日照金山，到雨崩和明永冰川徒步。">
             <a class="scene" aria-label="在线游览梅里雪山" href="https://ironadd.github.io/meilixueshan-3d/">
               <img
                 src="assets/meilixueshan.webp"
@@ -884,6 +923,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Meili Snow Mountains</small>
                 <h3>梅里雪山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -910,7 +950,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从迎宾池沿金沙铺地走到五彩池，绕古寺沿东林栈道返回。">
+          <article class="project" data-kind="mountain" data-theme="water" data-keywords="湖光溪瀑 Lakes, rivers & falls 从迎宾池沿金沙铺地走到五彩池，绕古寺沿东林栈道返回。">
             <a class="scene" aria-label="在线游览黄龙" href="https://ironadd.github.io/huanglong-3d/">
               <img
                 src="assets/huanglong.webp"
@@ -924,6 +964,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Huanglong</small>
                 <h3>黄龙</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -950,7 +991,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从灵峰观音洞到灵岩寺，越马鞍岭看大龙湫。">
+          <article class="project" data-kind="mountain" data-theme="water" data-keywords="湖光溪瀑 Lakes, rivers & falls 从灵峰观音洞到灵岩寺，越马鞍岭看大龙湫。">
             <a class="scene" aria-label="在线游览雁荡山" href="https://ironadd.github.io/yandangshan-3d/">
               <img
                 src="assets/yandangshan.webp"
@@ -964,6 +1005,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Yandang</small>
                 <h3>雁荡山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -990,7 +1032,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="由九华街过闵园、古拜经台和天台寺，登十王峰。">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 由九华街过闵园、古拜经台和天台寺，登十王峰。">
             <a class="scene" aria-label="在线游览九华山" href="https://ironadd.github.io/jiuhuashan-3d/">
               <img
                 src="assets/jiuhuashan.webp"
@@ -1004,6 +1046,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Jiuhua</small>
                 <h3>九华山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1030,7 +1073,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="在猫鼻梁看四峰，沿双桥沟红杉林木道走向山谷。">
+          <article class="project" data-kind="mountain" data-theme="ice" data-keywords="雪峰冰川 Snow peaks & glaciers 在猫鼻梁看四峰，沿双桥沟红杉林木道走向山谷。">
             <a class="scene" aria-label="在线游览四姑娘山" href="https://ironadd.github.io/siguniangshan-3d/">
               <img
                 src="assets/siguniangshan.webp"
@@ -1044,6 +1087,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Siguniang</small>
                 <h3>四姑娘山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1070,7 +1114,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="乘竹筏看仙水岩崖墓，上岸踏入象鼻山栈道。">
+          <article class="project" data-kind="mountain" data-theme="red" data-keywords="丹霞沙海 Red cliffs & dunes 乘竹筏看仙水岩崖墓，上岸踏入象鼻山栈道。">
             <a class="scene" aria-label="在线游览龙虎山" href="https://ironadd.github.io/longhushan-3d/">
               <img
                 src="assets/longhushan.webp"
@@ -1084,6 +1128,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Longhu</small>
                 <h3>龙虎山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1110,7 +1155,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="看冷嘎措里的主峰倒影，穿过古贡嘎寺，再到海螺沟看冰瀑。">
+          <article class="project" data-kind="mountain" data-theme="ice" data-keywords="雪峰冰川 Snow peaks & glaciers 看冷嘎措里的主峰倒影，穿过古贡嘎寺，再到海螺沟看冰瀑。">
             <a class="scene" aria-label="在线游览贡嘎山" href="https://ironadd.github.io/gonggashan-3d/">
               <img
                 src="assets/gonggashan.webp"
@@ -1124,6 +1169,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Gongga</small>
                 <h3>贡嘎山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1150,7 +1196,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="乘画舫过阳元山桥，经别传禅寺、丹梯铁索登上长老峰。">
+          <article class="project" data-kind="mountain" data-theme="red" data-keywords="丹霞沙海 Red cliffs & dunes 乘画舫过阳元山桥，经别传禅寺、丹梯铁索登上长老峰。">
             <a class="scene" aria-label="在线游览丹霞山" href="https://ironadd.github.io/danxiashan-3d/">
               <img
                 src="assets/danxiashan.webp"
@@ -1164,6 +1210,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Danxia</small>
                 <h3>丹霞山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1190,7 +1237,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从渡口走到海印池，沿双沙到法雨寺，再登香云路到佛顶山。">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 从渡口走到海印池，沿双沙到法雨寺，再登香云路到佛顶山。">
             <a class="scene" aria-label="在线游览普陀山" href="https://ironadd.github.io/putuoshan-3d/">
               <img
                 src="assets/putuoshan.webp"
@@ -1204,6 +1251,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Putuo</small>
                 <h3>普陀山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1230,7 +1278,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从北门乘车看四座观景台，走七彩屏栈道，坐热气球俯瞰彩丘。">
+          <article class="project" data-kind="mountain" data-theme="red" data-keywords="丹霞沙海 Red cliffs & dunes 从北门乘车看四座观景台，走七彩屏栈道，坐热气球俯瞰彩丘。">
             <a class="scene" aria-label="在线游览张掖七彩丹霞" href="https://ironadd.github.io/zhangye-danxia-3d/">
               <img
                 src="assets/zhangye-danxia.webp"
@@ -1244,6 +1292,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Zhangye Danxia</small>
                 <h3>张掖七彩丹霞</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1270,7 +1319,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="过天师洞登老君阁，坐月城湖索道，再到泰安古镇走后山环线。">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 过天师洞登老君阁，坐月城湖索道，再到泰安古镇走后山环线。">
             <a class="scene" aria-label="在线游览青城山" href="https://ironadd.github.io/qingchengshan-3d/">
               <img
                 src="assets/qingchengshan.webp"
@@ -1284,6 +1333,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Qingcheng</small>
                 <h3>青城山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1310,7 +1360,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从南岳古镇进大庙，过忠烈祠和半山亭，登南天门到祝融殿。">
+          <article class="project" data-kind="mountain" data-theme="peaks" data-keywords="五岳登临 The Five Great Mountains 从南岳古镇进大庙，过忠烈祠和半山亭，登南天门到祝融殿。">
             <a class="scene" aria-label="在线游览南岳衡山" href="https://ironadd.github.io/nanyue-hengshan-3d/">
               <img
                 src="assets/nanyue-hengshan.webp"
@@ -1324,6 +1374,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Heng, Hunan</small>
                 <h3>南岳衡山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1350,7 +1401,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="沿河看牦牛牧场，到冲古寺和珍珠海，再翻过牛奶海上方的山脊。">
+          <article class="project" data-kind="mountain" data-theme="ice" data-keywords="雪峰冰川 Snow peaks & glaciers 沿河看牦牛牧场，到冲古寺和珍珠海，再翻过牛奶海上方的山脊。">
             <a class="scene" aria-label="在线游览稻城亚丁" href="https://ironadd.github.io/daocheng-yading-3d/">
               <img
                 src="assets/daocheng-yading.webp"
@@ -1364,6 +1415,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Daocheng Yading</small>
                 <h3>稻城亚丁</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1390,7 +1442,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="沿西梯登上沙脊，穿过鸣月阁看倒影，跟随驼队到东山顶。">
+          <article class="project" data-kind="mountain" data-theme="red" data-keywords="丹霞沙海 Red cliffs & dunes 沿西梯登上沙脊，穿过鸣月阁看倒影，跟随驼队到东山顶。">
             <a class="scene" aria-label="在线游览鸣沙山月牙泉" href="https://ironadd.github.io/mingshashan-3d/">
               <img
                 src="assets/mingshashan.webp"
@@ -1404,6 +1456,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Crescent Lake, Dunhuang</small>
                 <h3>鸣沙山月牙泉</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1430,7 +1483,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="从登封桥沿霞客古道上山，经月华天街转往岩壁下的玉虚宫。">
+          <article class="project" data-kind="mountain" data-theme="temple" data-keywords="古道寻寺 Temple trails 从登封桥沿霞客古道上山，经月华天街转往岩壁下的玉虚宫。">
             <a class="scene" aria-label="在线游览齐云山" href="https://ironadd.github.io/qiyunshan-3d/">
               <img
                 src="assets/qiyunshan.webp"
@@ -1444,6 +1497,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Mount Qiyun</small>
                 <h3>齐云山</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1470,7 +1524,7 @@
               </button>
             </div>
           </article>
-          <article class="project" data-kind="mountain" data-keywords="沿天池北岸走向定海神针，越过连心桥，从马牙山俯瞰湖面。">
+          <article class="project" data-kind="mountain" data-theme="water" data-keywords="湖光溪瀑 Lakes, rivers & falls 沿天池北岸走向定海神针，越过连心桥，从马牙山俯瞰湖面。">
             <a class="scene" aria-label="在线游览天山天池" href="https://ironadd.github.io/tianshan-tianchi-3d/">
               <img
                 src="assets/tianshan-tianchi.webp"
@@ -1484,6 +1538,7 @@
                   <use href="#sym-out"></use></svg
               ></span>
               <div class="place">
+                <small lang="en">Tianchi, Tianshan</small>
                 <h3>天山天池</h3>
                 <span
                   ><svg aria-hidden="true" class="ico i-pin" viewBox="0 0 24 24">
@@ -1531,6 +1586,10 @@
             协议开放，地形数据等第三方内容沿用各自许可。
           </p>
           <div class="note-actions">
+            <a href="https://github.com/ironadd/ironadd.github.io#项目">
+              <svg aria-hidden="true" class="ico i-code" viewBox="0 0 24 24"><use href="#sym-code"></use></svg>
+              查看系列源码
+            </a>
             <button data-open="downloads">
               <svg aria-hidden="true" class="ico i-cube" viewBox="0 0 24 24"><use href="#sym-cube"></use></svg
               >下载模型
@@ -1549,7 +1608,7 @@
       ><a href="https://github.com/ironadd/ironadd.github.io"
         >本站源码
         <svg aria-hidden="true" class="ico i-out" viewBox="0 0 24 24"><use href="#sym-out"></use></svg></a
-      ><a class="top" href="#top" aria-label="回到顶部"
+      ><a href="./privacy.html">访问统计说明</a><a class="top" href="#top" aria-label="回到顶部"
         ><svg aria-hidden="true" class="ico i-up" viewBox="0 0 24 24"><use href="#sym-up"></use></svg
       ></a>
     </footer>
